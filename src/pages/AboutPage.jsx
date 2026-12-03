@@ -33,7 +33,7 @@ const services = [
     number: "05",
     title: "Equipment & Machine Installations",
     slug: "equipment-machine-installations",
-    image: "/images/Installation-001.png",
+    image: "/images/Installation.jpeg",
     description: "Specialized equipment and machine installation and commissioning.",
   },
   {
@@ -47,7 +47,7 @@ const services = [
     number: "07",
     title: "HVAC Works",
     slug: "hvac-works",
-    image: "/images/HVAC-001.png",
+    image: "/images/HVAC-001.jpg",
     description: "Efficient heating, ventilation and air-conditioning solutions.",
   },
   {

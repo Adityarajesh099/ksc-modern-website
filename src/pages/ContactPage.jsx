@@ -3,7 +3,7 @@ import React from "react";
 function Arrow({ small = false }) {
   return (
     <span className={small ? "arrow small" : "arrow"}>
-      ↗
+      {small ? "→" : "↗"}
     </span>
   );
 }
@@ -292,13 +292,18 @@ export default function ContactPage() {
                   <br />
                   <span>with KSC.</span>
                 </h3>
+
+                <div className="contact-heading-caption">
+                  <span className="contact-heading-line"></span>
+                  <span>WE'RE HERE TO HELP</span>
+                </div>
               </div>
 
 
               <div className="contact-info-list">
 
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Riyadh%2C%20Saudi%20Arabia"
+                  href="https://www.google.com/maps/place/Khamis+Al+Sharjah+Contracting+Company/@24.6620504,46.7271027,17z/data=!3m1!4b1!4m6!3m5!1s0x3e2f05b3aee8ce07:0xe9173b2ff049307c!8m2!3d24.6620455!4d46.7296776!16s%2Fg%2F1q5gl9mb6?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
                   target="_blank"
                   rel="noreferrer"
                   className="contact-info-item"
@@ -308,7 +313,7 @@ export default function ContactPage() {
                   <div>
                     <strong>Our Location</strong>
                     <p>
-                      Riyadh,
+                      Khamis Al Sharjah Contracting Company, Riyadh
                       <br />
                       Kingdom of Saudi Arabia
                     </p>
@@ -327,7 +332,7 @@ export default function ContactPage() {
                   <div>
                     <strong>Call Us</strong>
                     <p>
-                      +966 (0) 5100 20030
+                      +966 51 002 0030 / +966 11 406 8663 / 4068890
                     </p>
                   </div>
 
@@ -395,265 +400,147 @@ export default function ContactPage() {
 
 
 
-{/* KSC LOCATION — ARCHITECTURAL DESIGN */}
+
+{/* KSC HEAD OFFICE — LOCATION SHOWCASE */}
 <section className="ksc-location-v2">
   <div className="ksc-location-v2-inner">
 
-    <div className="ksc-location-v2-header">
-      <div className="ksc-location-v2-index">
-      </div>
-    </div>
+    {/* LEFT: COMPANY LOCATION DETAILS */}
+    <div className="ksc-location-v2-info">
 
-    <div className="ksc-location-v2-layout">
-
-      {/* LEFT: TYPOGRAPHY AND LOCATION DETAILS */}
-      <div className="ksc-location-v2-info">
-        <span className="ksc-location-v2-eyebrow">
-          OUR HEAD OFFICE <span>—</span> RIYADH, KSA
-        </span>
-        <h2>
-          Rooted
-          <br />
-          in the <span>Kingdom.</span>
-        </h2>
-
-        <p className="ksc-location-v2-description">
-          From planning to project delivery, KSC brings engineering
-          expertise and construction capabilities to the projects
-          shaping the built environment.
-        </p>
-
-        <div className="ksc-location-v2-address">
-          <div className="ksc-location-v2-pin">
-            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path
-                d="M20 10C20 15 12 22 12 22S4 15 4 10a8 8 0 1 1 16 0Z"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              />
-              <circle
-                cx="12"
-                cy="10"
-                r="2.5"
-                stroke="currentColor"
-                strokeWidth="1.6"
-              />
-            </svg>
-          </div>
-
-          <div>
-            <span className="ksc-location-v2-label">LOCATION</span>
-            <h3>Elegant Center Complex</h3>
-            <p>Al Jamiah Street, Al Malaz, Riyadh 12642</p>
-            <p>Kingdom of Saudi Arabia</p>
-          </div>
-        </div>
-
-        <a
-          className="ksc-location-v2-button"
-          href="https://www.google.com/maps/search/?api=1&query=Elegant%20Center%20Complex%2C%20Al%20Jamiah%20Street%2C%20Al%20Malaz%2C%20Riyadh%2012642%2C%20Saudi%20Arabia"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <span>Explore on Google Maps</span>
-          <span className="ksc-location-v2-button-icon">↗</span>
-        </a>
-
-        <div className="ksc-location-v2-footer">
-        </div>
+      <div className="ksc-location-v2-eyebrow">
+        <span className="ksc-location-v2-eyebrow-dot" />
+        OUR HEAD OFFICE
+        <span className="ksc-location-v2-eyebrow-divider">/</span>
+        RIYADH, SAUDI ARABIA
       </div>
 
-      {/* RIGHT: MAP PANEL */}
-      <div className="ksc-location-v2-map-panel">
-        <div className="ksc-location-v2-map-top">
-          <span>
-            <i className="ksc-location-v2-live-dot" />
-            LOCATION
-          </span>
-          
-        </div>
+      <h2 className="ksc-location-v2-title">
+        Built on
+        <br />
+        <span>solid ground.</span>
+        <br />
+        Rooted in the Kingdom.
+      </h2>
 
-        
-          <div className="ksc-location-v2-map">
-            <a
-              className="ksc-location-v2-map-link"
-              href="https://www.google.com/maps/place/Khamis+Al+Sharjah+Contracting+Company/@24.6620504,46.7271027,17z/data=!3m1!4b1!4m6!3m5!1s0x3e2f05b3aee8ce07:0xe9173b2ff049307c!8m2!3d24.6620455!4d46.7296776!16s%2Fg%2F1q5gl9mb6?entry=ttu&g_ep=EgoyMDI2MTAyMC4wIKXMDSoASAFQAw%3D%3D"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open KSC office location in Google Maps"
-            >
-              <iframe
-                title="KSC Head Office Location"
-                src="https://maps.google.com/maps?q=Elegant%20Center%20Complex%2C%20Al%20Jamiah%20Street%2C%20Al%20Malaz%2C%20Riyadh%2012642%2C%20Saudi%20Arabia&t=&z=17&ie=UTF8&iwloc=&output=embed"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-                tabIndex="-1"
-              />
-            </a>
-
-            <div className="ksc-location-v2-map-stamp">
-              <span className="ksc-location-v2-stamp-cross">+</span>
-              <div>
-                <strong>KSA</strong>
-                <span>AL MALAZ · RIYADH</span>
-              </div>
-            </div>
-          </div>
-
-
-        <div className="ksc-location-v2-map-bottom">
-          <span>SAUDI ARABIA</span>
-          <span className="ksc-location-v2-map-bottom-line" />
-          
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-
-
-
-
-      {/* LOCATION */}
-      <section className="contact-location section">
-  <div className="container">
-
-    <div className="contact-location-heading">
-      <div>
-        <p className="eyebrow">FIND KSC</p>
-
-        <h2>
-          Visit our
-          <br />
-          <span>office.</span>
-        </h2>
-      </div>
-
-      <p>
-        Our office is located in Riyadh, Kingdom of Saudi Arabia.
-        Contact us before visiting so our team can assist you.
+      <p className="ksc-location-v2-description">
+        Find us at the heart of Riyadh. Khamis Al Sharjah
+        Contracting Company brings engineering expertise
+        and construction capabilities to projects across
+        the Kingdom of Saudi Arabia.
       </p>
-    </div>
 
+      {/* OFFICE ADDRESS */}
+      <div className="ksc-location-v2-address">
 
-    <div className="location-experience">
-
-      {/* LEFT INFORMATION PANEL */}
-
-      <div className="location-panel">
-
-        <div className="location-panel-top">
-          <span>KSC LOCATION</span>
-
-          <div className="location-status">
-            <i></i>
-            RIYADH, SAUDI ARABIA
-          </div>
+        <div className="ksc-location-v2-pin">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M20 10C20 15 12 22 12 22S4 15 4 10a8 8 0 1 1 16 0Z"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            />
+            <circle
+              cx="12"
+              cy="10"
+              r="2.5"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            />
+          </svg>
         </div>
 
+        <div className="ksc-location-v2-address-content">
+          <span className="ksc-location-v2-label">
+            HEAD OFFICE ADDRESS
+          </span>
 
-        <div className="location-panel-main">
+          <h3>Khamis Al Sharjah Contracting Company</h3>
 
-          <div className="location-big-text">
-            RIYADH
-          </div>
-
-          <div className="location-content">
-
-            <p className="location-label">
-              HEAD OFFICE
-            </p>
-
-            <h3>
-              Khamis Al Sharjah
-              <br />
-              Contracting Co.
-            </h3>
-
-            <p className="location-address">
-              Riyadh,
-              <br />
-              Kingdom of Saudi Arabia
-            </p>
-
-            <a
-              href="https://www.google.com/maps/search/?api=1&query=Khamis%20Al%20Sharjah%20Contracting%20Co%2C%20Riyadh%2C%20Saudi%20Arabia"
-              target="_blank"
-              rel="noreferrer"
-              className="location-map-link"
-            >
-              <span>OPEN GOOGLE MAPS</span>
-
-              <strong>↗</strong>
-            </a>
-
-          </div>
-
+          <p>Elegant Centre Complex, Al Jamiah Street</p>
+          <p>Al Malaz, Riyadh 12642, Saudi Arabia</p>
         </div>
 
-
-        <div className="location-panel-bottom">
-
-      
-
-          
-
-        </div>
-
+        <span className="ksc-location-v2-address-number">01</span>
       </div>
 
+      {/* MAP BUTTON */}
+      <a
+        className="ksc-location-v2-button"
+        href="https://www.google.com/maps/place/Khamis+Al+Sharjah+Contracting+Company/@24.6620455,46.7296776,17z/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>Get directions to KSC</span>
+        <span className="ksc-location-v2-button-icon">
+          ↗
+        </span>
+      </a>
 
-      {/* MAP */}
+      <div className="ksc-location-v2-note">
+        <span className="ksc-location-v2-note-line" />
+        <span>WE LOOK FORWARD TO WELCOMING YOU</span>
+      </div>
 
-      <div className="location-map-frame">
+    </div>
+
+    {/* RIGHT: GOOGLE MAP */}
+    <div className="ksc-location-v2-map-panel">
+
+      <div className="ksc-location-v2-map-header">
+        <div>
+          <span className="ksc-location-v2-map-label">
+            <span className="ksc-location-v2-live-dot" />
+            FIND US
+          </span>
+          <h3>Our location in Riyadh</h3>
+        </div>
+
+        <span className="ksc-location-v2-map-index">
+          KSC / 01
+        </span>
+      </div>
+
+      <div className="ksc-location-v2-map">
 
         <iframe
-          title="KSC Riyadh Location"
-          src="https://www.google.com/maps?q=Khamis%20Al%20Sharjah%20Contracting%20Co%2C%20Riyadh%2C%20Saudi%20Arabia&output=embed"
+          title="Khamis Al Sharjah Contracting Company - Riyadh Office"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3625.886189520518!2d46.729677599999995!3d24.6620455!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e2f05b3aee8ce07%3A0xe9173b2ff049307c!2sKhamis%20Al%20Sharjah%20Contracting%20Company!5e0!3m2!1sen!2ssa!4v1796219868832!5m2!1sen!2ssa"
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        ></iframe>
+          allowFullScreen
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
 
-
-        {/* MAP LABEL */}
-
-        <div className="map-coordinate">
-
-          <span>LOCATION</span>
-
-          <strong>
-            RIYADH
-          </strong>
-
+        {/* FLOATING COMPANY LABEL */}
+        <div className="ksc-location-v2-map-stamp">
+          <span className="ksc-location-v2-stamp-symbol">+</span>
+          <div>
+            <strong>KHAMIS AL SHARJAH</strong>
+            <span>CONTRACTING COMPANY</span>
+          </div>
         </div>
 
+      </div>
 
-        {/* LOCATION MARKER */}
-
-        <div className="map-location-marker">
-
-          <span className="marker-ring"></span>
-
-          <span className="marker-dot"></span>
-
-        </div>
-
-
-        {/* MAP CORNER */}
-
-        <div className="map-corner-label">
-          KSC / 24°N
-        </div>
-
+      <div className="ksc-location-v2-map-bottom">
+        <span>24.6620455° N</span>
+        <span>46.7296776° E</span>
+        <span className="ksc-location-v2-map-bottom-country">
+          RIYADH · SAUDI ARABIA
+        </span>
       </div>
 
     </div>
 
   </div>
 </section>
+
+
+
+
+
+
+     
 
 
       {/* FINAL CTA */}

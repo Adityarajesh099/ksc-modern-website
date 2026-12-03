@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useRef } from "react";
-import WebsiteLoader from "./components/WebsiteLoader";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import ServicePage from "./pages/ServicePage";
 import AboutPage from "./pages/AboutPage";
@@ -1287,7 +1286,6 @@ const handleVideoEnded = () => {
 function SiteLayout() {
   return (
     <>
-    <WebsiteLoader />
       <SiteHeader />
 
       <Routes>
