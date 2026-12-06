@@ -1314,11 +1314,6 @@ function SiteLayout() {
         <img src="/images/logo.png" alt="Khamis Al Sharjah Contracting Co." />
       </a>
 
-      <p>
-        Delivering reliable construction, engineering and
-        industrial facility solutions across Saudi Arabia.
-      </p>
-
 <div className="footer-vision2030">
   <img
     src="/images/vision2030.png"

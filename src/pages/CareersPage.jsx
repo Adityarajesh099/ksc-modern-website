@@ -7,7 +7,6 @@ export default function CareersPage() {
         <div className="careers-page-hero-watermark">KSC</div>
 
         <div className="careers-page-hero-content">
-          <span className="eyebrow">CAREERS / KSC</span>
 
           <h1>
             Build your
@@ -35,7 +34,7 @@ export default function CareersPage() {
         <div className="careers-intro-grid">
 
           <div>
-            <span className="eyebrow">WHY JOIN KSC</span>
+            
 
             <h2>
               Grow with a company
@@ -66,7 +65,6 @@ export default function CareersPage() {
       <section className="careers-values-section">
 
         <div className="careers-values-heading">
-          <span className="eyebrow">KSC CULTURE</span>
 
           <h2>
             What drives
@@ -123,7 +121,6 @@ export default function CareersPage() {
 
         <div className="career-opportunities-heading">
           <div>
-            <span className="eyebrow">OPPORTUNITIES</span>
 
             <h2>
               Find your next
@@ -489,7 +486,6 @@ export default function CareersPage() {
         <div className="careers-cta-watermark">CAREERS</div>
 
         <div>
-          <span className="eyebrow light">JOIN KSC</span>
 
           <h2>
             Your next chapter

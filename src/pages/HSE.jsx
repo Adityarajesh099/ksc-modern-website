@@ -305,9 +305,7 @@ export default function HSE() {
 
   <div className="hse-hero-content">
 
-    <p className="hse-hero-overline">
-      OUR COMMITMENT. OUR RESPONSIBILITY.
-    </p>
+
 
     <h1>
       HEALTH <span>&</span> SAFETY
@@ -323,9 +321,6 @@ export default function HSE() {
     <div className="hse-hero-actions">
       <a href="#hse-policy" className="hse-button">
         Explore Our Commitment <span>↗</span>
-      </a>
-      <a href="#hse-standards" className="hse-text-link">
-        Discover Safety Standards <span>↓</span>
       </a>
     </div>
 
@@ -356,9 +351,10 @@ export default function HSE() {
 
       {/* INTRODUCTION */}
       <section className="hse-intro" id="hse-policy">
+        
         <div className="hse-intro-heading">
           <span className="hse-eyebrow">OUR PURPOSE</span>
-          <h2>
+          <h2 className="hse-title-animate">
             A commitment that
             <br />
             <span>protects every life.</span>
@@ -366,17 +362,18 @@ export default function HSE() {
         </div>
 
         <div className="hse-intro-copy">
-          <p>
+          <p className="hse-typewriter first">
             At Khamis Al Sharjah Contracting Co. (KSC), we prioritise
             Health, Safety and Environmental excellence as a core value
             in our business operations.
           </p>
-          <p>
+          <p className="hse-typewriter second">
             We are committed to protecting our employees, clients,
             subcontractors and the communities in which we operate by
             integrating HSE principles into all aspects of our work.
           </p>
         </div>
+
       </section>
 
       {/* POLICY */}
