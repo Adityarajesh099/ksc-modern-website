@@ -1,4 +1,3 @@
-
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { supabase } from "../supabase";
@@ -6,6 +5,8 @@ import { supabase } from "../supabase";
 export default function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  const servicesDropdownRef = useRef(null);
   const [currentProfileExists, setCurrentProfileExists] = useState(null);
   const [showPageLoader, setShowPageLoader] = useState(false);
 
@@ -19,22 +20,37 @@ export default function SiteHeader() {
 
   // Start loader only when navigating to another internal page.
   const handleNavigation = (event, destination) => {
+    event.currentTarget?.blur();
+    setServicesOpen(false);
+
+    // Ignore modified clicks that open links in another tab/window.
     if (
       event.defaultPrevented ||
       event.button !== 0 ||
       event.metaKey ||
       event.ctrlKey ||
       event.shiftKey ||
-      event.altKey ||
-      destination === location.pathname
+      event.altKey
     ) {
+      return;
+    }
+
+    // Always close the mobile navigation, even when the current page is selected.
+    closeMenu();
+
+    // Do not show the page loader when already on the destination.
+    if (destination === location.pathname) {
       return;
     }
 
     clearTimeout(loaderTimeout.current);
     setShowPageLoader(true);
-    closeMenu();
   };
+
+  // Close Services dropdown whenever the route changes.
+  useEffect(() => {
+    setServicesOpen(false);
+  }, [location.pathname]);
 
   // Hide loader after the destination route changes.
   useEffect(() => {
@@ -158,6 +174,24 @@ export default function SiteHeader() {
     };
   }, []);
 
+  // Close Services dropdown when clicking outside it.
+  useEffect(() => {
+    const handleOutsideClick = (event) => {
+      if (
+        servicesDropdownRef.current &&
+        !servicesDropdownRef.current.contains(event.target)
+      ) {
+        setServicesOpen(false);
+      }
+    };
+
+    document.addEventListener("pointerdown", handleOutsideClick);
+
+    return () => {
+      document.removeEventListener("pointerdown", handleOutsideClick);
+    };
+  }, []);
+
   return (
     <>
       <header className={scrolled ? "header scrolled" : "header"}>
@@ -183,93 +217,131 @@ export default function SiteHeader() {
             About
           </Link>
 
-          <div className="nav-dropdown">
+          {/* SERVICES DROPDOWN */}
+<div
+  ref={servicesDropdownRef}
+  className={`ksc-services-menu-v2 ${
+    servicesOpen ? "is-open" : ""
+  }`}
+  onMouseEnter={() => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      setServicesOpen(true);
+    }
+  }}
+  onMouseLeave={() => {
+    if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      setServicesOpen(false);
+    }
+  }}
+>
+  <button
+    type="button"
+    className="nav-dropdown-trigger ksc-services-trigger-v2"
+    onClick={(event) => {
+      const isHoverDevice = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+      ).matches;
 
-            <button
-              type="button"
-              className="nav-dropdown-trigger"
-            >
-              Services
-              <span className="nav-chevron">⌄</span>
-            </button>
+      if (!isHoverDevice || event.detail === 0) {
+        setServicesOpen((prev) => !prev);
+      }
+    }}
+    aria-expanded={servicesOpen}
+    aria-controls="ksc-services-panel-v2"
+  >
+    Services
+    <span className="ksc-services-chevron-v2">⌄</span>
+  </button>
 
-            <div className="services-dropdown">
+  {servicesOpen && (
+    <div
+      id="ksc-services-panel-v2"
+      className="ksc-services-panel-v2"
+    >
+      <Link
+        to="/services/civil-construction"
+        onClick={(e) => handleNavigation(e, "/services/civil-construction")}
+      >
+        Civil Construction
+      </Link>
 
-              <Link
-                to="/services/civil-construction"
-                onClick={(e) => handleNavigation(e, "/services/civil-construction")}
-              >
-                Civil Construction
-              </Link>
+      <Link
+        to="/services/architectural-interior-finishes"
+        onClick={(e) => handleNavigation(e, "/services/architectural-interior-finishes")}
+      >
+        Architectural &amp; Interior Design
+      </Link>
 
-              <Link
-                to="/services/architectural-interior-finishes"
-                onClick={(e) => handleNavigation(e, "/services/architectural-interior-finishes")}
-              >
-                Architectural &amp; Interior Design
-              </Link>
+      <Link
+        to="/services/mechanical-works"
+        onClick={(e) => handleNavigation(e, "/services/mechanical-works")}
+      >
+        Mechanical Works
+      </Link>
 
-              <Link
-                to="/services/mechanical-works"
-                onClick={(e) => handleNavigation(e, "/services/mechanical-works")}
-              >
-                Mechanical Works
-              </Link>
+      <Link
+        to="/services/electrical-works"
+        onClick={(e) => handleNavigation(e, "/services/electrical-works")}
+      >
+        Electrical Works
+      </Link>
 
-              <Link
-                to="/services/electrical-works"
-                onClick={(e) => handleNavigation(e, "/services/electrical-works")}
-              >
-                Electrical Works
-              </Link>
+      <Link
+        to="/services/hvac-works"
+        onClick={(e) => handleNavigation(e, "/services/hvac-works")}
+      >
+        HVAC Works
+      </Link>
 
-              <Link
-                to="/services/hvac-works"
-                onClick={(e) => handleNavigation(e, "/services/hvac-works")}
-              >
-                HVAC Works
-              </Link>
+      <Link
+        to="/services/fire-detection-fire-fighting"
+        onClick={(e) => handleNavigation(e, "/services/fire-detection-fire-fighting")}
+      >
+        Fire Detection &amp; Fire Fighting
+      </Link>
 
-              <Link
-                to="/services/fire-detection-fire-fighting"
-                onClick={(e) => handleNavigation(e, "/services/fire-detection-fire-fighting")}
-              >
-                Fire Detection &amp; Fire Fighting
-              </Link>
+      <Link
+        to="/services/equipment-machine-installations"
+        onClick={(e) => handleNavigation(e, "/services/equipment-machine-installations")}
+      >
+        Equipment &amp; Machine Installations
+      </Link>
 
-              <Link
-                to="/services/equipment-machine-installations"
-                onClick={(e) => handleNavigation(e, "/services/equipment-machine-installations")}
-              >
-                Equipment &amp; Machine Installations
-              </Link>
+      <Link
+        to="/services/pharmaceutical-cleanroom-facilities"
+        onClick={(e) => handleNavigation(e, "/services/pharmaceutical-cleanroom-facilities")}
+      >
+        Pharmaceutical &amp; Cleanroom Facilities
+      </Link>
 
-              <Link
-                to="/services/pharmaceutical-cleanroom-facilities"
-                onClick={(e) => handleNavigation(e, "/services/pharmaceutical-cleanroom-facilities")}
-              >
-                Pharmaceutical &amp; Cleanroom Facilities
-              </Link>
+      <Link
+        to="/services/fitout-works"
+        onClick={(e) => handleNavigation(e, "/services/fitout-works")}
+      >
+        Fitout Works
+      </Link>
+    </div>
+  )}
+</div>
 
-              <Link
-                to="/services/fitout-works"
-                onClick={(e) => handleNavigation(e, "/services/fitout-works")}
-              >
-                Fitout Works
-              </Link>
-
-            </div>
-          </div>
-
-          <Link to="/projects" onClick={(e) => handleNavigation(e, "/projects")}>
+          <Link
+            to="/projects"
+            onClick={(e) => handleNavigation(e, "/projects")}
+          >
             Projects
           </Link>
 
-          <Link to="/Safety" onClick={(e) => handleNavigation(e, "/Safety")}>
+          <Link
+            to="/Safety"
+            onClick={(e) => handleNavigation(e, "/Safety")}
+          >
             Quality &amp; HSE Policy
           </Link>
 
-          <Link to="/careers" onClick={(e) => handleNavigation(e, "/careers")}>
+          <Link
+            to="/careers"
+            onClick={(e) => handleNavigation(e, "/careers")}
+          >
             Careers
           </Link>
 
@@ -338,6 +410,7 @@ export default function SiteHeader() {
 
       </header>
 
+      {/* PAGE LOADER */}
       {showPageLoader && (
         <div className="ksc-page-loader">
           <div className="ksc-loader-content">

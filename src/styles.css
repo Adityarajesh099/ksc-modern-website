@@ -11180,31 +11180,6 @@ body::-webkit-scrollbar {
   transform: translateZ(35px);
 }
 
-/* Gentle floating movement */
-.quality-value-section .qv-item:nth-child(1),
-.quality-value-section .qv-item:nth-child(4) {
-  animation: qv-card-float 5.5s ease-in-out infinite;
-}
-
-.quality-value-section .qv-item:nth-child(2),
-.quality-value-section .qv-item:nth-child(5) {
-  animation: qv-card-float 6s ease-in-out infinite 0.7s;
-}
-
-.quality-value-section .qv-item:nth-child(3) {
-  animation: qv-card-float 5.8s ease-in-out infinite 1.2s;
-}
-
-@keyframes qv-card-float {
-  0%, 100% {
-    translate: 0 0;
-  }
-
-  50% {
-    translate: 0 -5px;
-  }
-}
-
 /* 3D hover lift and tilt */
 .quality-value-section .qv-item:hover {
   padding-left: 25px;
@@ -28517,9 +28492,192 @@ video {
 
 
 
+/* QUALITY & VALUE - SCROLL PERFORMANCE FIX */
+
+.quality-value-section .qv-item {
+  animation: none !important;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease !important;
+  backface-visibility: hidden;
+}
+
+.quality-value-section .qv-item:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18) !important;
+}
+
+.quality-value-section .qv-item,
+.quality-value-section .qv-item * {
+  perspective: none;
+}
 
 
 
+
+
+
+
+
+
+/* KSC SERVICES DROPDOWN - FINAL FIX */
+
+/* Keep dropdown closed after selecting a service */
+.header .nav .nav-dropdown.dropdown-dismissed > .services-dropdown,
+.header .nav .nav-dropdown.dropdown-dismissed:hover > .services-dropdown,
+.header .nav .nav-dropdown.dropdown-dismissed:focus-within > .services-dropdown {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Keep chevron in closed position */
+.header .nav .nav-dropdown.dropdown-dismissed .nav-chevron {
+  transform: rotate(0deg) !important;
+}
+
+
+
+
+
+/* Close dropdown after navigating to a service */
+.header .nav .nav-dropdown.dropdown-dismissed > .services-dropdown {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+
+
+
+
+
+
+/* ==========================================
+   KSC SERVICES MENU V2 — NEW IMPLEMENTATION
+========================================== */
+
+.ksc-services-menu-v2 {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  flex: 0 0 auto;
+  width: max-content;
+  z-index: 100000;
+}
+
+.header .nav .ksc-services-trigger-v2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  min-height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.9);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ksc-services-chevron-v2 {
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.ksc-services-menu-v2.is-open .ksc-services-chevron-v2 {
+  transform: rotate(180deg);
+}
+
+/* Dropdown panel */
+
+.ksc-services-panel-v2 {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 330px;
+  max-width: calc(100vw - 32px);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+
+  background: rgba(32, 37, 26, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+
+  z-index: 100001;
+}
+
+/* Keep dropdown connected while moving the mouse */
+.ksc-services-panel-v2::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 0;
+  width: 100%;
+  height: 11px;
+}
+
+.ksc-services-panel-v2 a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 7px;
+
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition: background 0.2s ease, color 0.2s ease,
+              padding-left 0.2s ease;
+}
+
+.ksc-services-panel-v2 a:hover {
+  background: rgba(134, 154, 62, 0.2);
+  color: white !important;
+  padding-left: 19px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 900px) {
+  .ksc-services-menu-v2 {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .ksc-services-panel-v2::before {
+    display: none;
+  }
+  
+  .header .nav .ksc-services-trigger-v2 {
+    width: 100%;
+    justify-content: space-between;
+    min-height: 44px;
+  }
+
+  .ksc-services-panel-v2 {
+    position: static;
+    transform: none;
+    width: 100%;
+    max-width: none;
+    margin-top: 8px;
+    box-shadow: none;
+  }
+}
 
 
 
