@@ -28714,3 +28714,91 @@ video {
 
 
 
+/* Completely disable all homepage hero title animations */
+#home.hero .hero-content .hero-title,
+#home.hero .hero-content .hero-title span,
+#home.hero .hero-content .hero-title .hero-title-green,
+#home.hero .hero-content .hero-title .hero-title-white {
+  animation: none !important;
+  animation-delay: 0s !important;
+  transition: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+
+/* Remove homepage hero description entrance animation */
+#home.hero .hero-content .hero-description {
+  animation: none !important;
+  animation-delay: 0s !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+/* Remove Explore Services button entrance animation */
+#home.hero .hero-content .hero-actions {
+  animation: none !important;
+  animation-delay: 0s !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+}
+
+
+
+
+
+
+
+
+
+/* KSC Hero — Typewriter blinking cursor */
+#home.hero .hero-title .hero-type-caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.82em;
+  margin-left: 5px;
+  vertical-align: -0.08em;
+  background: currentColor;
+  font-style: normal;
+  animation: heroCaretBlink 0.85s steps(1, end) infinite !important;
+}
+
+@keyframes heroCaretBlink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+
+
+
+
+
+
+
+/* KSC Hero Video — Strong Dark Green Overlay */
+#home.hero .hero-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    90deg,
+    rgba(13, 21, 12, 0.78) 0%,
+    rgba(13, 21, 12, 0.65) 50%,
+    rgba(13, 21, 12, 0.48) 100%
+  ) !important;
+
+  opacity: 1 !important;
+  z-index: 1;
+  pointer-events: none;
+}

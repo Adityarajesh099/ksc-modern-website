@@ -111,6 +111,20 @@ function Arrow({ small = false }) {
   );
 }
 
+const HERO_TITLE_LINES = [
+  {
+    text: "Your Trusted Partner",
+    className: "hero-title-green",
+  },
+  {
+    text: "for Turnkey Construction",
+    className: "hero-title-white",
+  },
+  {
+    text: "Solutions",
+    className: "hero-title-green",
+  },
+];
 
 
 function App() {
@@ -122,6 +136,54 @@ function App() {
 
 
 const [showHeroText, setShowHeroText] = useState(false);
+const [typedTitleLength, setTypedTitleLength] = useState(0);
+const [isDeletingTitle, setIsDeletingTitle] = useState(false);
+
+const totalTitleLength = HERO_TITLE_LINES.reduce(
+  (total, line) => total + line.text.length,
+  0
+);
+
+useEffect(() => {
+  // Show the complete title for users who prefer reduced motion.
+  if (
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  ) {
+    setTypedTitleLength(totalTitleLength);
+    setIsDeletingTitle(false);
+    return;
+  }
+
+  let timer;
+
+  if (!isDeletingTitle) {
+    // Typing speed
+    if (typedTitleLength < totalTitleLength) {
+      timer = setTimeout(() => {
+        setTypedTitleLength((current) => current + 1);
+      }, 75);
+    } else {
+      // Pause after completing the title
+      timer = setTimeout(() => {
+        setIsDeletingTitle(true);
+      }, 1600);
+    }
+  } else {
+    // Faster backspace speed
+    if (typedTitleLength > 0) {
+      timer = setTimeout(() => {
+        setTypedTitleLength((current) => current - 1);
+      }, 15);
+    } else {
+      // Brief pause before typing again
+      timer = setTimeout(() => {
+        setIsDeletingTitle(false);
+      }, 500);
+    }
+  }
+
+  return () => clearTimeout(timer);
+}, [typedTitleLength, isDeletingTitle, totalTitleLength]);
 
     
 useEffect(() => {
@@ -341,6 +403,37 @@ const handleVideoEnded = () => {
   setActiveVideo((current) => (current + 1) % heroVideos.length);
 };
 
+
+let remainingForCursor = typedTitleLength;
+
+const caretIndex = HERO_TITLE_LINES.findIndex((line) => {
+  if (remainingForCursor <= line.text.length) {
+    return true;
+  }
+
+  remainingForCursor -= line.text.length;
+  return false;
+});
+
+let remainingCharacters = typedTitleLength;
+
+const visibleTitleLines = HERO_TITLE_LINES.map((line, index) => {
+  const visibleText = line.text.slice(0, remainingCharacters);
+
+  remainingCharacters = Math.max(
+    0,
+    remainingCharacters - line.text.length
+  );
+
+  return {
+    ...line,
+    visibleText,
+    showCaret: index === caretIndex,
+  };
+});
+
+
+
   return (
     <>
     <div className="site">
@@ -397,10 +490,19 @@ const handleVideoEnded = () => {
             
               
             </div>
-            <h2 className="hero-title">
-              <span className="hero-title-green">Your Trusted Partner</span>
-              <span className="hero-title-white">for Turnkey Construction</span>
-              <span className="hero-title-green">Solutions</span>
+            <h2
+              className="hero-title"
+              aria-label="Your Trusted Partner for Turnkey Construction Solutions"
+            >
+              {visibleTitleLines.map((line, index) => (
+                <span className={line.className} key={index}>
+                  {line.visibleText}
+
+                  {line.showCaret && (
+                    <i className="hero-type-caret" aria-hidden="true" />
+                  )}
+                </span>
+              ))}
             </h2>
             <p className="hero-copy hero-description">
               Delivering innovative construction and engineering solutions that turn ambitious visions into lasting landmarks
