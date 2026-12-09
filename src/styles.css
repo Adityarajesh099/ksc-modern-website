@@ -21167,7 +21167,7 @@ section[aria-label="KSC construction"] .auxiliary-transition-content h2 span {
 }
 
 .quality-value-section .qv-card:hover .qv-card-bg {
-  opacity: 0.38 !important;
+  opacity: 0.98 !important;
 }
 
 
@@ -28664,6 +28664,50 @@ video {
     box-shadow: none;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+/* Disable scroll transition on Quality & Value cards */
+.quality-value-section .qv-card,
+.quality-value-section .qv-card:nth-child(even),
+.quality-value-section .qv-card.is-visible,
+.quality-value-section .qv-card.is-visible:hover {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  transition-delay: 0s !important;
+  animation: none !important;
+  will-change: auto !important;
+} 
+
+
+
+
+/* Remove moving dotted background from Quality & Value */
+.quality-value-section.reveal-section::before {
+  display: none !important;
+  animation: none !important;
+  background: none !important;
+}
+
+
+
+/* Remove square grid background from Quality & Value */
+.quality-value-section .qv-grid-pattern {
+  display: none !important;
+  background: none !important;
+}
+
+
+
 
 
 

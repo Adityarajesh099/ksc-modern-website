@@ -16,6 +16,7 @@ import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import ProjectFootprint from "./components/ProjectFootprint";
+import SmoothScroll from "./components/SmoothScroll";
 import {
   Clock3,
   Target,
@@ -1434,6 +1435,7 @@ function SiteLayout() {
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
+  <SmoothScroll />
     <SiteLayout />
   </BrowserRouter>
 );
