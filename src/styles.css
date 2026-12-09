@@ -28753,7 +28753,9 @@ video {
 
 
 
-
+/* ==========================================
+   KSC HERO TITLE TYPEWRITER CODE
+========================================== */
 
 /* KSC Hero — Typewriter blinking cursor */
 #home.hero .hero-title .hero-type-caret {
@@ -28785,20 +28787,407 @@ video {
 
 
 
-
-/* KSC Hero Video — Strong Dark Green Overlay */
+/* KSC Hero Video — Darker Green Overlay */
 #home.hero .hero-overlay {
   position: absolute;
   inset: 0;
 
   background: linear-gradient(
     90deg,
-    rgba(13, 21, 12, 0.78) 0%,
-    rgba(13, 21, 12, 0.65) 50%,
-    rgba(13, 21, 12, 0.48) 100%
+    rgba(13, 21, 12, 0.86) 0%,
+    rgba(13, 21, 12, 0.75) 50%,
+    rgba(13, 21, 12, 0.60) 100%
   ) !important;
 
   opacity: 1 !important;
   z-index: 1;
   pointer-events: none;
+}
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   KSC — EXPANDABLE GLASS SOCIAL PANEL
+========================================== */
+
+.social-sidebar {
+  position: fixed !important;
+  left: 0 !important;
+  right: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  transform-origin: left center !important;
+
+  z-index: 10000 !important;
+
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px !important;
+
+  width: max-content;
+  padding: 8px !important;
+
+  background: rgba(7, 17, 31, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-left: 0 !important;
+  border-radius: 0 18px 18px 0 !important;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow: 0 8px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Social link */
+.social-sidebar .social-link {
+  position: relative;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 40px !important;
+  min-width: 40px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  flex: 0 0 40px !important;
+
+  gap: 0;
+  padding: 0 !important;
+  overflow: hidden;
+
+  border: 0 !important;
+  border-radius: 11px !important;
+
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.65) !important;
+
+  text-decoration: none;
+
+  transform: none !important;
+  box-shadow: none !important;
+
+  transition:
+    width 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease !important;
+}
+
+/* Expand on hover or keyboard focus */
+.social-sidebar .social-link:hover,
+.social-sidebar .social-link:focus-visible {
+  width: 132px !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Fixed icon area */
+.social-sidebar .social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+
+  transition: color 0.3s ease;
+}
+
+.social-sidebar .social-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Brand icon rendering */
+.social-sidebar .whatsapp .social-icon svg path:last-child,
+.social-sidebar .linkedin .social-icon svg path {
+  fill: currentColor;
+  stroke: none;
+}
+
+.social-sidebar .whatsapp .social-icon svg path:first-child {
+  fill: none;
+  stroke: currentColor;
+}
+
+/* Hover brand colours */
+.social-sidebar .instagram:hover .social-icon {
+  color: #E4405F;
+}
+
+.social-sidebar .linkedin:hover .social-icon {
+  color: #0A66C2;
+}
+
+.social-sidebar .whatsapp:hover .social-icon {
+  color: #25D366;
+}
+
+.social-sidebar .gmail:hover .social-icon {
+  color: #00A8FF;
+}
+
+/* Text label */
+.social-sidebar .social-label {
+  display: block;
+  white-space: nowrap;
+
+  padding-right: 12px;
+
+  font-size: 12px;
+  font-weight: 500;
+  color: #fff;
+
+  opacity: 0;
+  transform: translateX(-5px);
+
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+
+.social-sidebar .social-link:hover .social-label,
+.social-sidebar .social-link:focus-visible .social-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Remove the older tooltip */
+.social-sidebar .social-link::after {
+  display: none !important;
+}
+
+/* Mobile sizing */
+@media (max-width: 600px) {
+  .social-sidebar {
+    left: 0 !important;
+    right: auto !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    padding: 6px !important;
+  }
+
+  .social-sidebar .social-link {
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    flex-basis: 36px !important;
+  }
+
+  .social-sidebar .social-icon {
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .social-sidebar .social-icon svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .social-sidebar .social-link:hover,
+  .social-sidebar .social-link:focus-visible {
+    width: 132px !important;
+  }
+}
+
+
+
+
+
+
+
+
+
+/* KSC Social Panel — Brand Colours */
+
+/* Main panel background */
+.social-sidebar {
+  background: rgba(24, 36, 22, 0.96) !important;
+  border-color: rgba(165, 191, 101, 0.30) !important;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Subtle green background when expanded */
+.social-sidebar .social-link:hover,
+.social-sidebar .social-link:focus-visible {
+  background: rgba(165, 191, 101, 0.14) !important;
+}
+
+/* Label colour */
+.social-sidebar .social-label {
+  color: #F4F7EC !important;
+}
+
+
+
+
+
+
+
+/* Keep hero content fixed while the title types */
+#home.hero .hero-content .hero-title {
+  display: block !important;
+  line-height: 1.08 !important;
+  min-height: 3.24em !important;
+}
+
+/* Reserve space for each of the three title lines */
+#home.hero .hero-content .hero-title > span {
+  display: block !important;
+  min-height: 1.08em;
+  line-height: 1.08 !important;
+}
+
+
+
+
+
+
+
+/* ABOUT PAGE — REMOVE SERVICE CARD TRANSITIONS */
+
+.about-redesign .ar-services-section .ksc-service-card {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+.about-redesign .ar-services-section .ksc-service-card:hover {
+  transform: none !important;
+}
+
+.about-redesign .ar-services-section .ksc-service-card *,
+.about-redesign .ar-services-section .ksc-service-card::before,
+.about-redesign .ar-services-section .ksc-service-card::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+.about-redesign .ar-services-section .ksc-service-card:hover * {
+  transform: none !important;
+}
+
+
+
+
+
+
+
+
+
+
+/* ==========================================
+   KSC QUALITY & VALUE — FIT DESKTOP SCREEN
+========================================== */
+
+@media (min-width: 1100px) and (min-height: 700px) {
+
+  .quality-value-section {
+    min-height: calc(100svh - 76px) !important;
+    height: auto !important;
+    box-sizing: border-box !important;
+    padding: 22px 0 24px !important;
+  }
+
+  .quality-value-section .qv-container {
+    max-width: 1120px !important;
+    margin: 0 auto !important;
+  }
+
+  /* Compact top heading */
+  .quality-value-section .qv-topline {
+    margin-bottom: 14px !important;
+  }
+
+  .quality-value-section .qv-header {
+    margin-bottom: 14px !important;
+  }
+
+  .quality-value-section .qv-eyebrow {
+    margin-bottom: 10px !important;
+  }
+
+  .quality-value-section .qv-animated-title {
+    font-size: clamp(40px, 3.8vw, 54px) !important;
+    line-height: 1.05 !important;
+    margin: 0 !important;
+  }
+
+  /* Section divider and label */
+  .quality-value-section .qv-section-label {
+    margin: 12px 0 16px !important;
+  }
+
+  .quality-value-section .qv-section-label span {
+    font-size: 25px !important;
+    line-height: 1.1 !important;
+  }
+
+  /* Five cards in a compact 3-column layout */
+  .quality-value-section .qv-card-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .quality-value-section .qv-card {
+    height: 165px !important;
+    min-height: 165px !important;
+    max-height: 165px !important;
+  }
+
+  .quality-value-section .qv-card-wide {
+    grid-column: span 2 !important;
+  }
+
+  /* Compact card content */
+  .quality-value-section .qv-card-top {
+    padding: 12px 16px !important;
+  }
+
+  .quality-value-section .qv-card-icon {
+    width: 34px !important;
+    height: 34px !important;
+  }
+
+  .quality-value-section .qv-card-bottom {
+    padding: 10px 16px 14px !important;
+  }
+
+  .quality-value-section .qv-card-category {
+    margin-bottom: 5px !important;
+    font-size: 9px !important;
+  }
+
+  .quality-value-section .qv-card-bottom h3 {
+    font-size: 17px !important;
+    line-height: 1.2 !important;
+    margin: 4px 0 !important;
+  }
+
+  .quality-value-section .qv-card-bottom p {
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    margin: 4px 0 0 !important;
+  }
 }

@@ -1284,101 +1284,11 @@ const visibleTitleLines = HERO_TITLE_LINES.map((line, index) => {
         
       </main>
 
-{/* Fixed Social Media Sidebar */}
-<div className="social-sidebar" aria-label="Social media links">
-  <a
-    href="https://wa.me/966558156899"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="social-link whatsapp"
-    aria-label="WhatsApp"
-  >
-    
-<svg viewBox="0 0 24 24" aria-hidden="true">
-  <path
-    d="M20.1 11.5a8.1 8.1 0 0 1-12 7.1L3 20l1.4-4.8A8.1 8.1 0 1 1 20.1 11.5Z"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="1.8"
-    strokeLinejoin="round"
-  />
-  <path
-    d="M8.2 7.8c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.8 1.8c.1.2 0 .4-.1.6l-.7.8c-.2.2-.2.4 0 .6.7 1.1 1.5 1.8 2.6 2.4.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.8 1.7-.6.5-1.4.7-2.2.5-1.2-.3-2.7-.9-4.1-2.3-1.2-1.2-2-2.6-2.2-3.8-.2-.9.2-1.7.7-2.3Z"
-    fill="currentColor"
-  />
-</svg>
 
-  </a>
 
-  {/*<a
-    href="https://twitter.com/"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="social-link twitter"
-    aria-label="X / Twitter"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.5L6.3 22H3.1l7.3-8.4L2.6 2h6.5l4.4 5.9L18.9 2Zm-1.1 18h1.7L8 3.9H6.2L17.8 20Z" />
-    </svg>
-  </a>*/}
 
-  <a
-  href="mailto:sales@ksc-sa.com"
-  className="social-link gmail"
-  aria-label="Email us"
->
-  <svg
-    viewBox="0 0 24 24"
-    aria-hidden="true"
-    fill="none"
-  >
-    <rect
-      x="3"
-      y="5"
-      width="18"
-      height="14"
-      rx="2"
-      stroke="currentColor"
-      strokeWidth="2"
-    />
-    <path
-      d="M4 7L12 13L20 7"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-</a>
 
-  {/*<a
-    href="https://www.instagram.com/ksc_architecture/"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="social-link instagram"
-    aria-label="Instagram"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.5" cy="6.8" r="0.8" fill="currentColor" stroke="none" />
-    </svg>
-  </a>*/}
 
-  <a
-    href="https://www.linkedin.com/company/khamis-al-sharjah-contracting-co/posts/"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="social-link linkedin"
-    aria-label="LinkedIn"
-  >
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M5 8.5H2V22h3V8.5ZM3.5 2A1.8 1.8 0 1 0 3.5 5.6 1.8 1.8 0 0 0 3.5 2ZM22 13.8c0-4-2.1-5.8-4.9-5.8a4.2 4.2 0 0 0-3.8 2.1V8.5h-3V22h3v-7.5c0-2 .4-3.9 2.8-3.9s2.4 2.2 2.4 4V22h3.1l.4-8.2Z" />
-    </svg>
-  </a>
-</div>
-
-      
     </div>
     </>
   );
@@ -1407,64 +1317,124 @@ function SiteLayout() {
           element={<ServicePage />}
         />
       </Routes>
-      
-<footer className="service-footer">
-  <div className="service-footer-main">
 
-    {/* KSC BRAND */}
-    <div className="service-footer-brand">
-      <a href="/" aria-label="KSC home">
-        <img src="/images/logo.png" alt="Khamis Al Sharjah Contracting Co." />
-      </a>
+      {/* KSC Expandable Social Media Side Panel */}
+      <div className="social-sidebar" aria-label="Social media links">
 
-<div className="footer-vision2030">
-  <img
-    src="/images/vision2030.png"
-    alt="Saudi Vision 2030"
-  />
-</div>
+        {/* LinkedIn */}
+        <a
+          href="https://www.linkedin.com/company/khamis-al-sharjah-contracting-co/posts/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          title="LinkedIn"
+          className="social-link linkedin"
+        >
+          <span className="social-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 8.5H2V22h3V8.5ZM3.5 2A1.8 1.8 0 1 0 3.5 5.6 1.8 1.8 0 0 0 3.5 2ZM22 13.8c0-4-2.1-5.8-4.9-5.8a4.2 4.2 0 0 0-3.8 2.1V8.5h-3V22h3v-7.5c0-2 .4-3.9 2.8-3.9s2.4 2.2 2.4 4V22h3.1l.4-8.2Z" />
+            </svg>
+          </span>
+          <span className="social-label">LinkedIn</span>
+        </a>
 
-      <div className="footer-socials">
+        {/* WhatsApp */}
         <a
           href="https://wa.me/966558156899"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="WhatsApp"
           title="WhatsApp"
+          className="social-link whatsapp"
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z" />
-            <path d="M9 8.5c.4 2.2 2.3 4.1 4.5 4.5l1.2-1.2 2 1c-.2 1.4-1.3 2.2-2.7 2-3.5-.6-6.3-3.4-6.9-6.9-.2-1.4.6-2.5 2-2.7l1 2Z" />
-          </svg>
+          <span className="social-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.1 11.5a8.1 8.1 0 0 1-12 7.1L3 20l1.4-4.8A8.1 8.1 0 1 1 20.1 11.5Z" />
+              <path d="M8.2 7.8c.3-.5.6-.5.9-.5h.4c.2 0 .4.1.5.4l.8 1.8c.1.2 0 .4-.1.6l-.7.8c-.2.2-.2.4 0 .6.7 1.1 1.5 1.8 2.6 2.4.2.1.4.1.6-.1l.9-1c.2-.2.4-.2.6-.1l1.7.8c.3.1.4.3.4.5 0 .4-.2 1.2-.8 1.7-.6.5-1.4.7-2.2.5-1.2-.3-2.7-.9-4.1-2.3-1.2-1.2-2-2.6-2.2-3.8-.2-.9.2-1.7.7-2.3Z" />
+            </svg>
+          </span>
+          <span className="social-label">WhatsApp</span>
         </a>
 
+        {/* Email */}
         <a
-          href="https://www.linkedin.com/company/khamis-al-sharjah-contracting-co/home/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-          title="LinkedIn"
+          href="mailto:sales@ksc-sa.com"
+          aria-label="Email"
+          title="Email"
+          className="social-link gmail"
         >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M5 9v10M5 5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10" />
-          </svg>
+          <span className="social-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="M4 7L12 13L20 7" />
+            </svg>
+          </span>
+          <span className="social-label">Email</span>
         </a>
 
-        <a
-          href="https://www.instagram.com/ksc_architecture/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Instagram"
-          title="Instagram"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="5" />
-            <circle cx="12" cy="12" r="4" />
-            <circle cx="17.5" cy="6.5" r="1" />
-          </svg>
-        </a>
       </div>
-    </div>
+
+
+
+      
+        
+  <footer className="service-footer">
+    <div className="service-footer-main">
+
+      {/* KSC BRAND */}
+      <div className="service-footer-brand">
+        <a href="/" aria-label="KSC home">
+          <img src="/images/logo.png" alt="Khamis Al Sharjah Contracting Co." />
+        </a>
+
+  <div className="footer-vision2030">
+    <img
+      src="/images/vision2030.png"
+      alt="Saudi Vision 2030"
+    />
+  </div>
+
+        <div className="footer-socials">
+          <a
+            href="https://wa.me/966558156899"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            title="WhatsApp"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4A8 8 0 1 1 20 11.5Z" />
+              <path d="M9 8.5c.4 2.2 2.3 4.1 4.5 4.5l1.2-1.2 2 1c-.2 1.4-1.3 2.2-2.7 2-3.5-.6-6.3-3.4-6.9-6.9-.2-1.4.6-2.5 2-2.7l1 2Z" />
+            </svg>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/company/khamis-al-sharjah-contracting-co/home/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            title="LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 9v10M5 5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 9v10" />
+            </svg>
+          </a>
+
+          <a
+            href="https://www.instagram.com/ksc_architecture/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            title="Instagram"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" />
+            </svg>
+          </a>
+        </div>
+      </div>
 
     {/* COMPANY LINKS */}
     <div className="service-footer-column">
