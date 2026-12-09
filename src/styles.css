@@ -13660,8 +13660,6 @@ body::-webkit-scrollbar {
     transform 350ms ease,
     border-color 350ms ease,
     box-shadow 350ms ease;
-  animation: ksc-service-enter 600ms both;
-  animation-delay: calc(var(--card-index, 0) * 60ms);
 }
 
 .ksc-service-card:hover {
@@ -13921,18 +13919,6 @@ body::-webkit-scrollbar {
   transform: translate(3px, -3px);
 }
 
-/* Entrance animation */
-@keyframes ksc-service-enter {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 
 /* Tablet */
 @media (max-width: 1000px) {
@@ -28678,6 +28664,9 @@ video {
     box-shadow: none;
   }
 }
+
+
+
 
 
 

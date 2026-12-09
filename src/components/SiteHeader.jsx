@@ -8,7 +8,9 @@ export default function SiteHeader() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const servicesDropdownRef = useRef(null);
   const [currentProfileExists, setCurrentProfileExists] = useState(null);
-  const [showPageLoader, setShowPageLoader] = useState(false);
+  const [showPageLoader, setShowPageLoader] = useState(
+  () => sessionStorage.getItem("kscNavigationLoader") === "show"
+);
 
   const location = useLocation();
   const previousPath = useRef(location.pathname);
@@ -20,50 +22,63 @@ export default function SiteHeader() {
 
   // Start loader only when navigating to another internal page.
   const handleNavigation = (event, destination) => {
-    event.currentTarget?.blur();
-    setServicesOpen(false);
+  event.currentTarget?.blur();
+  setServicesOpen(false);
 
-    // Ignore modified clicks that open links in another tab/window.
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    ) {
-      return;
-    }
+  // Allow opening links in another tab.
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  ) {
+    return;
+  }
 
-    // Always close the mobile navigation, even when the current page is selected.
-    closeMenu();
+  event.preventDefault();
+  closeMenu();
 
-    // Do not show the page loader when already on the destination.
+  clearTimeout(loaderTimeout.current);
+
+  // Remember to display loader after the new page loads.
+  sessionStorage.setItem("kscNavigationLoader", "show");
+
+  // Display loader before navigation.
+  setShowPageLoader(true);
+
+  loaderTimeout.current = setTimeout(() => {
     if (destination === location.pathname) {
-      return;
+      window.location.reload();
+    } else {
+      window.location.assign(destination);
     }
-
-    clearTimeout(loaderTimeout.current);
-    setShowPageLoader(true);
-  };
+  }, 1500);
+};
 
   // Close Services dropdown whenever the route changes.
   useEffect(() => {
     setServicesOpen(false);
   }, [location.pathname]);
+  
 
-  // Hide loader after the destination route changes.
-  useEffect(() => {
-    if (previousPath.current !== location.pathname) {
-      previousPath.current = location.pathname;
+  // Hide loader after the new document has loaded.
+useEffect(() => {
+  const shouldShowLoader =
+    sessionStorage.getItem("kscNavigationLoader") === "show";
 
-      loaderTimeout.current = setTimeout(() => {
-        setShowPageLoader(false);
-      }, 2000);
-    }
+  if (!shouldShowLoader) return;
 
-    return () => clearTimeout(loaderTimeout.current);
-  }, [location.pathname]);
+  sessionStorage.removeItem("kscNavigationLoader");
+
+  const timer = setTimeout(() => {
+    setShowPageLoader(false);
+  }, 500);
+
+  return () => clearTimeout(timer);
+}, []);
+
 
   // Clean up timer when component unmounts.
   useEffect(() => {
