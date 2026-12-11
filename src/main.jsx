@@ -17,6 +17,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import ProjectFootprint from "./components/ProjectFootprint";
 import SmoothScroll from "./components/SmoothScroll";
+import KSCChatbot from "./components/KSCChatbot";
 import {
   Clock3,
   Target,
@@ -1500,6 +1501,7 @@ function SiteLayout() {
     <span className="footer-tagline">Engineering What's Next.</span>
   </div>
 </footer>
+<KSCChatbot />
 
     </>
   );
