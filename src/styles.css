@@ -29935,3 +29935,49 @@ video {
     background: rgba(165, 191, 101, 0.16) !important;
   }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* KSC — Mobile image transition fix */
+@media (max-width: 768px) {
+  .auxiliary-transition,
+  .fb-projects-transition {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .auxiliary-transition .auxiliary-transition-image {
+    position: absolute;
+    inset: 0;
+    background-attachment: fixed !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat;
+    transform: none !important;
+  }
+
+  /* Engineering Excellence image */
+  .fb-projects-transition .auxiliary-transition-image {
+    background-image: url("/images/Arch-001.jpeg") !important;
+    background-position: center 45% !important;
+  }
+
+  /* Built on Experience image */
+  section[aria-label="KSC construction"] .auxiliary-transition-image {
+    background-image: url("/images/civil-2.jpeg") !important;
+    background-position: center center !important;
+  }
+}
