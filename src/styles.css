@@ -29996,3 +29996,92 @@ video {
     display: none !important;
   }
 }
+
+
+
+
+
+
+
+
+/* Required field indicators */
+.form-group label span {
+  color: #91ad43;
+  font-weight: 700;
+  margin-left: 3px;
+}
+
+
+
+
+
+
+
+
+.form-message {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.form-message.success {
+  color: #245b35;
+  background: #edf7ef;
+  border: 1px solid #c7e6ce;
+}
+
+.form-message.error {
+  color: #8b2e2e;
+  background: #fff0f0;
+  border: 1px solid #efcaca;
+}
+
+.contact-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+
+
+
+
+
+
+
+
+.PhoneInput {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 16px;
+  border: 1px solid #d8d8d2;
+  background: #fff;
+}
+
+.PhoneInput:focus-within {
+  border-color: #8b9b75;
+}
+
+.PhoneInputCountry {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.PhoneInputCountrySelect {
+  cursor: pointer;
+}
+
+.PhoneInputInput {
+  flex: 1;
+  min-width: 0;
+  border: none !important;
+  outline: none !important;
+  background: transparent;
+  font: inherit;
+  padding: 12px 0;
+}

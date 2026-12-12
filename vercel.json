@@ -1,3 +1,4 @@
+
 {
   "redirects": [
     {
@@ -9,12 +10,6 @@
       "source": "/cpanel/",
       "destination": "https://192.185.129.109:2083",
       "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ]
 }

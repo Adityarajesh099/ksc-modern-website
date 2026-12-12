@@ -1,4 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
+import PhoneInput from "react-phone-number-input";
+import "react-phone-number-input/style.css";
 
 function Arrow({ small = false }) {
   return (
@@ -8,8 +10,65 @@ function Arrow({ small = false }) {
   );
 }
 
+
 export default function ContactPage() {
+  const [isSending, setIsSending] = useState(false);
+  const [formMessage, setFormMessage] = useState("");
+  const [messageType, setMessageType] = useState("");
+  const [phone, setPhone] = useState("");
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    setIsSending(true);
+    setFormMessage("");
+    setMessageType("");
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    const enquiryData = {
+      name: formData.get("name"),
+      company: formData.get("company"),
+      email: formData.get("email"),
+      phone: phone,
+      enquiryType: formData.get("enquiryType"),
+      service: formData.get("service"),
+      location: formData.get("location"),
+      message: formData.get("message"),
+    };
+
+    try {
+      const response = await fetch("/api/send-enquiry", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(enquiryData),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to send enquiry.");
+      }
+
+      setMessageType("success");
+      setFormMessage("Thank you! Your enquiry has been sent successfully.");
+      form.reset();
+
+    } catch (error) {
+      setMessageType("error");
+      setFormMessage(
+        error.message || "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsSending(false);
+    }
+  };
+
   return (
+
     <div className="contact-page">
 
       {/* CONTACT HERO */}
@@ -79,7 +138,7 @@ export default function ContactPage() {
                 <h3>How can we help?</h3>
               </div>
 
-              <form>
+              <form onSubmit={handleSubmit}>
 
                 <div className="form-row">
 
@@ -90,6 +149,7 @@ export default function ContactPage() {
 
                     <input
                       id="name"
+                      name="name"
                       type="text"
                       placeholder="Your full name"
                       required
@@ -98,13 +158,15 @@ export default function ContactPage() {
 
                   <div className="form-group">
                     <label htmlFor="company">
-                      Company Name
+                      Company Name <span>*</span>
                     </label>
 
                     <input
                       id="company"
+                      name="company"
                       type="text"
                       placeholder="Your company"
+                      required
                     />
                   </div>
 
@@ -120,6 +182,7 @@ export default function ContactPage() {
 
                     <input
                       id="email"
+                      name="email"
                       type="email"
                       placeholder="you@company.com"
                       required
@@ -131,10 +194,13 @@ export default function ContactPage() {
                       Phone Number <span>*</span>
                     </label>
 
-                    <input
+                    <PhoneInput
+                      international
+                      defaultCountry="SA"
+                      value={phone}
+                      onChange={setPhone}
+                      placeholder="Enter phone number"
                       id="phone"
-                      type="tel"
-                      placeholder="+966"
                       required
                     />
                   </div>
@@ -146,10 +212,10 @@ export default function ContactPage() {
 
                   <div className="form-group">
                     <label htmlFor="enquiryType">
-                      Enquiry Type
+                      Enquiry Type <span>*</span>
                     </label>
 
-                    <select id="enquiryType" defaultValue="">
+                    <select id="enquiryType" defaultValue="" required name="enquiryType">
                       <option value="" disabled>
                         Select enquiry type
                       </option>
@@ -174,8 +240,8 @@ export default function ContactPage() {
                         Careers
                       </option>
 
-                      <option value="other">
-                        Other
+                      <option value="others">
+                        Others
                       </option>
                     </select>
                   </div>
@@ -183,12 +249,12 @@ export default function ContactPage() {
 
                   <div className="form-group">
                     <label htmlFor="service">
-                      Service / Area of Interest
+                      Service / Area of Interest <span>*</span>
                     </label>
 
-                    <select id="service" defaultValue="">
+                    <select id="service" defaultValue="" required name="service">
                       <option value="" disabled>
-                        Select a service
+                        Select a service 
                       </option>
 
                       <option value="civil">
@@ -222,6 +288,14 @@ export default function ContactPage() {
                       <option value="fitout">
                         Fitout Works
                       </option>
+
+                      <option value="pharma">
+                        Pharmaceutical & Cleanroom Facilities
+                      </option>
+
+                      <option value="Others">
+                        Others
+                      </option>
                     </select>
                   </div>
 
@@ -230,26 +304,15 @@ export default function ContactPage() {
 
                 <div className="form-group">
                   <label htmlFor="location">
-                    Project Location
+                    Location <span>*</span>
                   </label>
 
                   <input
                     id="location"
+                    name="location"
                     type="text"
                     placeholder="City / Region / Country"
-                  />
-                </div>
-
-
-                <div className="form-group">
-                  <label htmlFor="subject">
-                    Subject
-                  </label>
-
-                  <input
-                    id="subject"
-                    type="text"
-                    placeholder="What would you like to discuss?"
+                    required
                   />
                 </div>
 
@@ -261,6 +324,7 @@ export default function ContactPage() {
 
                   <textarea
                     id="message"
+                    name="message"
                     rows="7"
                     placeholder="Tell us about your project or enquiry..."
                     required
@@ -271,10 +335,21 @@ export default function ContactPage() {
                 <button
                   type="submit"
                   className="button primary contact-submit"
+                  disabled={isSending}
                 >
-                  Send Enquiry
-                  <Arrow />
+                  {isSending ? "Sending..." : "Send Enquiry"}
+                  {!isSending && <Arrow />}
                 </button>
+
+                {formMessage && (
+                  <div
+                    className={`form-message ${messageType}`}
+                    role="status"
+                    aria-live="polite"
+                  >
+                    {formMessage}
+                  </div>
+                )}
 
               </form>
 
