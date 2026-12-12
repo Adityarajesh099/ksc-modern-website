@@ -70,7 +70,7 @@ export default async function handler(req, res) {
 
     const { data, error } = await resend.emails.send({
       from: "KSC Website <website@ksc-sa.com>",
-      to: ["adityarajesh099@gmail.com"],
+      to: ["sales@ksc-sa.com"],
       replyTo: email.trim(),
       subject: `KSC Website Enquiry: ${subject?.trim() || enquiryType}`,
       text: `
