@@ -30143,3 +30143,30 @@ video {
   visibility: visible !important;
   transform: none !important;
 }
+
+
+
+
+.careers-page-hero-watermark {
+  position: absolute;
+  top: 50%;
+  right: -3%;
+  transform: translateY(-50%);
+  width: min(55vw, 760px);
+  height: auto;
+  max-height: 80%;
+  object-fit: contain;
+  opacity: 0.28;
+  pointer-events: none;
+  z-index: 0;
+}
+
+
+
+@media (max-width: 650px) {
+  .careers-page-hero-watermark {
+    width: 90%;
+    right: -20%;
+    opacity: 0.16;
+  }
+}

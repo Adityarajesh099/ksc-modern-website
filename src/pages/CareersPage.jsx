@@ -4,7 +4,12 @@ export default function CareersPage() {
 
       {/* HERO */}
       <section className="careers-page-hero">
-        <div className="careers-page-hero-watermark">KSC</div>
+        <img
+          src="/images/ksc-logo-outline.png"
+          alt=""
+          aria-hidden="true"
+          className="careers-page-hero-watermark"
+        />
 
         <div className="careers-page-hero-content">
 

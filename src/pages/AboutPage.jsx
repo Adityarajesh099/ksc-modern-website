@@ -67,13 +67,13 @@ const services = [
 ];
 
 const aboutImages = [
-  "/images/KSC Office1.png",
-  "/images/KSC Office7.png",
-  "/images/KSC Office2.png",
-  "/images/KSC Office3.png",
-  "/images/KSC Office4.png",
-  "/images/KSC Office5.png",
-  "/images/KSC Office6.png",
+  "/images/KSC Office1.webp",
+  "/images/KSC Office7.webp",
+  "/images/KSC Office2.webp",
+  "/images/KSC Office3.webp",
+  "/images/KSC Office4.webp",
+  "/images/KSC Office5.webp",
+  "/images/KSC Office6.webp",
 ];
 
 const values = [
