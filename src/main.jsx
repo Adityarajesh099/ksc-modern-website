@@ -674,7 +674,7 @@ const visibleTitleLines = HERO_TITLE_LINES.map((line, index) => {
         <div className="ksc-services-header-note">
           
           <a
-            href="/KSC-Company-Profile.pdf"
+            href="/images/KSC_Company_Profile.pdf"
             className="ksc-profile-download"
             target="_blank"
             rel="noopener noreferrer"
