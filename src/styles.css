@@ -30085,3 +30085,61 @@ video {
   font: inherit;
   padding: 12px 0;
 }
+
+
+
+
+
+
+
+
+/* ABOUT HERO IMAGE SLIDESHOW */
+
+.ar-hero-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ar-hero-media .ar-hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 1.2s ease-in-out,
+    transform 5s ease;
+}
+
+.ar-hero-media .ar-hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+
+
+
+
+
+
+/* OUR SERVICES — NO ENTRANCE TRANSITIONS */
+
+.ksc-services-section,
+.ksc-services-section * {
+  animation: none !important;
+  transition: none !important;
+}
+
+.ksc-services-section .ksc-service-card,
+.ksc-services-section .ksc-project-discuss-card,
+.ksc-services-section .ksc-services-header,
+.ksc-services-section .ksc-services-animated-title,
+.ksc-services-section .services-title-line {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+}

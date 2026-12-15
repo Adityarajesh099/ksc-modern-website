@@ -609,7 +609,7 @@ useEffect(() => {
 
   const timer = setInterval(() => {
     setDetailSlide((current) => (current + 1) % constructionImages.length);
-  }, 6000);
+  }, 3000);
 
   return () => clearInterval(timer);
 }, [service, uploadedConstructionImages]);

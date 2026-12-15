@@ -127,6 +127,19 @@ const values = [
 export default function AboutPage() {
   const [activeImage, setActiveImage] = useState(0);
   const [loadedImages, setLoadedImages] = useState({});
+  const [heroSlide, setHeroSlide] = useState(0);
+
+
+// Automatic About hero background slideshow
+useEffect(() => {
+  const timer = window.setInterval(() => {
+    setHeroSlide((current) => (current + 1) % aboutImages.length);
+  }, 4000);
+
+  return () => window.clearInterval(timer);
+}, []);
+
+
 
   // Automatic company image slideshow
   useEffect(() => {
@@ -180,12 +193,18 @@ export default function AboutPage() {
       <section className="ar-hero">
 
         <div className="ar-hero-media" aria-hidden="true">
-          <video autoPlay muted loop playsInline preload="auto">
-            <source
-              src="/images/KSC v2.mp4"
-              type="video/mp4"
+          {aboutImages.map((image, index) => (
+            <img
+              key={image}
+              src={image}
+              alt=""
+              className={
+                index === heroSlide
+                  ? "ar-hero-slide active"
+                  : "ar-hero-slide"
+              }
             />
-          </video>
+          ))}
         </div>
 
         <div className="ar-hero-shade" />
